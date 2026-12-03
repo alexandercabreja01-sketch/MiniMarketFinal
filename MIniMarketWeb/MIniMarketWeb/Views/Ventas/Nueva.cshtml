@@ -1,0 +1,98 @@
+@model List<ItemCarrito>
+@{
+    ViewData["Title"] = "Nueva venta";
+    List<Producto> productos = ViewBag.Productos;
+
+    decimal total = 0;
+    foreach (var item in Model)
+    {
+        total += item.SubTotal;
+    }
+}
+
+<h2>Nueva venta</h2>
+
+<div class="row g-4">
+
+    @* ---- Columna izquierda: elegir producto ---- *@
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <h5 class="card-title">1. Agregar producto</h5>
+            <form asp-action="Agregar" method="post">
+                <div class="mb-2">
+                    <label class="form-label">Producto</label>
+                    <select name="idProducto" class="form-select">
+                        @foreach (var p in productos)
+                        {
+                            <option value="@p.IdProducto">@p.Nombre - RD$ @p.Precio.ToString("N2") (stock: @p.StockActual)</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Cantidad</label>
+                    <input type="number" name="cantidad" value="1" min="1" class="form-control" />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Agregar al carrito</button>
+            </form>
+        </div></div>
+    </div>
+
+    @* ---- Columna derecha: el carrito ---- *@
+    <div class="col-md-8">
+        <div class="card"><div class="card-body">
+            <h5 class="card-title">2. Carrito</h5>
+
+            @if (Model.Count == 0)
+            {
+                <p class="text-muted">El carrito está vacío.</p>
+            }
+            else
+            {
+                <table class="table align-middle">
+                    <thead>
+                        <tr><th>Producto</th><th>Precio</th><th>Cant.</th><th>Subtotal</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Nombre</td>
+                                <td>RD$ @item.Precio.ToString("N2")</td>
+                                <td>@item.Cantidad</td>
+                                <td>RD$ @item.SubTotal.ToString("N2")</td>
+                                <td>
+                                    <form asp-action="Quitar" method="post">
+                                        <input type="hidden" name="idProducto" value="@item.IdProducto" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Quitar</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th colspan="3" class="text-end">TOTAL</th>
+                            <th colspan="2" class="fs-5">RD$ @total.ToString("N2")</th>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <form asp-action="Finalizar" method="post" class="row g-2 align-items-end">
+                    <div class="col-md-6">
+                        <label class="form-label">Nombre del cliente (opcional)</label>
+                        <input type="text" name="nombreCliente" class="form-control" placeholder="Cliente General" />
+                    </div>
+                    <div class="col-auto">
+                        <button type="submit" class="btn btn-success">Finalizar venta</button>
+                    </div>
+                </form>
+
+                <form asp-action="Vaciar" method="post" class="mt-3">
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">Vaciar carrito</button>
+                </form>
+            }
+        </div></div>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Volver a la lista</a>

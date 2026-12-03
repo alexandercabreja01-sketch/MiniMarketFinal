@@ -1,0 +1,44 @@
+@model Venta
+@{
+    ViewData["Title"] = "Detalle de venta";
+    List<DetalleVenta> detalles = ViewBag.Detalles;
+}
+
+<h2>Factura @Model.NumeroFactura</h2>
+
+<dl class="row">
+    <dt class="col-sm-2">Fecha</dt>
+    <dd class="col-sm-10">@Model.FechaVenta.ToString("dd/MM/yyyy hh:mm tt")</dd>
+    <dt class="col-sm-2">Cajero</dt>
+    <dd class="col-sm-10">@Model.Cajero</dd>
+    <dt class="col-sm-2">Cliente</dt>
+    <dd class="col-sm-10">@Model.NombreCliente</dd>
+</dl>
+
+<table class="table table-bordered">
+    <thead>
+        <tr><th>Producto</th><th>Precio unitario</th><th>Cantidad</th><th>Subtotal</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var d in detalles)
+        {
+            <tr>
+                <td>@d.Producto</td>
+                <td>RD$ @d.PrecioUnitario.ToString("N2")</td>
+                <td>@d.Cantidad</td>
+                <td>RD$ @d.SubTotal.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <th colspan="3" class="text-end">TOTAL</th>
+            <th>RD$ @Model.Total.ToString("N2")</th>
+        </tr>
+    </tfoot>
+</table>
+
+<div class="d-print-none">
+    <button type="button" onclick="window.print()" class="btn btn-secondary">Imprimir</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver</a>
+</div>

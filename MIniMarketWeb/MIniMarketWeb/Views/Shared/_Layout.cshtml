@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Minimarket</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    @* Menú: cambia según el rol. "d-print-none" lo oculta al imprimir *@
+    @if (User.Identity.IsAuthenticated)
+    {
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4 d-print-none">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">Minimarket</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menu">
+                    <ul class="navbar-nav me-auto">
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Categorias" asp-action="Index">Categorías</a></li>
+                        }
+                        <li class="nav-item"><a class="nav-link" asp-controller="Productos" asp-action="Index">Productos</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Ventas" asp-action="Index">Ventas</a></li>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item"><a class="nav-link" asp-controller="Usuarios" asp-action="Index">Usuarios</a></li>
+                            <li class="nav-item"><a class="nav-link" asp-controller="Reportes" asp-action="Index">Reportes</a></li>
+                        }
+                    </ul>
+                    <span class="navbar-text me-3">@User.Identity.Name (@(User.IsInRole("Admin") ? "Administrador" : "Cajero"))</span>
+                    <a class="btn btn-outline-light btn-sm" asp-controller="Acceso" asp-action="Salir">Cerrar sesión</a>
+                </div>
+            </div>
+        </nav>
+    }
+
+    <div class="container pb-5">
+        @* Mensajes que los controladores dejan en TempData (aparecen una sola vez) *@
+        @if (TempData["Mensaje"] != null)
+        {
+            <div class="alert alert-success d-print-none">@TempData["Mensaje"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger d-print-none">@TempData["Error"]</div>
+        }
+
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

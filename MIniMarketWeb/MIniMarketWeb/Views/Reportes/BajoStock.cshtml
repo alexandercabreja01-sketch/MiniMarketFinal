@@ -1,0 +1,36 @@
+@model List<Producto>
+@{
+    ViewData["Title"] = "Productos con bajo stock";
+}
+
+<h2 class="text-danger">REP-02: Productos con bajo stock</h2>
+<p class="text-muted">Productos cuyo stock actual es menor o igual al stock mínimo (estado a hoy, @DateTime.Now.ToString("dd/MM/yyyy")).</p>
+
+<div class="mb-3 d-print-none">
+    <button type="button" onclick="window.print()" class="btn btn-secondary">Imprimir / PDF</button>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Código</th><th>Producto</th><th>Categoría</th><th>Stock actual</th><th>Stock mínimo</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Codigo</td>
+                <td>@p.Nombre</td>
+                <td>@p.CategoriaNombre</td>
+                <td><span class="badge bg-danger">@p.StockActual</span></td>
+                <td>@p.StockMinimo</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.Count == 0)
+{
+    <p class="text-success">Todos los productos tienen stock suficiente.</p>
+}
+
+<a asp-action="Index" class="btn btn-outline-secondary d-print-none">Volver al menú de reportes</a>

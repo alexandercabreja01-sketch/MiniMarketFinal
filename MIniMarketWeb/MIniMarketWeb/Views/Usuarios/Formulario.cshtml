@@ -1,0 +1,43 @@
+@model Usuario
+@{
+    ViewData["Title"] = Model.IdUsuario == 0 ? "Nuevo usuario" : "Editar usuario";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Guardar" method="post">
+            <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+            <input type="hidden" name="IdUsuario" value="@Model.IdUsuario" />
+
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input name="Nombre" value="@Model.Nombre" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Correo</label>
+                <input name="Correo" type="email" value="@Model.Correo" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Contraseña</label>
+                <input name="Clave" type="password" class="form-control" />
+                @if (Model.IdUsuario != 0)
+                {
+                    <div class="form-text">Déjala vacía si no quieres cambiarla.</div>
+                }
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Rol</label>
+                <select name="Rol" class="form-select">
+                    <option value="Cajero" selected="@(Model.Rol == "Cajero")">Cajero</option>
+                    <option value="Admin" selected="@(Model.Rol == "Admin")">Administrador</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,5 @@
+
+     Administrador:  admin@admin.com / 123456
+     Cajero:         cajero@minimarket.com / 123456
+
+

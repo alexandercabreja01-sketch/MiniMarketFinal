@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Reportes";
+}
+
+<h2 class="mb-4">Reportes del minimarket</h2>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body d-flex flex-column">
+            <h5 class="text-primary">Ventas por fecha</h5>
+            <p class="text-muted">Ventas en un rango de fechas: factura, fecha, cajero y monto.</p>
+            <a asp-action="VentasPorFecha" class="btn btn-outline-primary mt-auto">Ver reporte</a>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body d-flex flex-column">
+            <h5 class="text-danger">Productos con bajo stock</h5>
+            <p class="text-muted">Productos cuyo stock actual es menor o igual al stock mínimo.</p>
+            <a asp-action="BajoStock" class="btn btn-outline-danger mt-auto">Ver reporte</a>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body d-flex flex-column">
+            <h5 class="text-success">Productos más vendidos</h5>
+            <p class="text-muted">Top 10 de productos con más unidades vendidas en un rango de fechas.</p>
+            <a asp-action="MasVendidos" class="btn btn-outline-success mt-auto">Ver reporte</a>
+        </div></div>
+    </div>
+</div>

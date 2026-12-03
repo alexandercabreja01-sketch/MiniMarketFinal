@@ -1,0 +1,72 @@
+@model List<Producto>
+@{
+    ViewData["Title"] = "Productos";
+    bool esAdmin = User.IsInRole("Admin");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Productos y stock</h2>
+    @if (esAdmin)
+    {
+        <a asp-action="Nuevo" class="btn btn-primary">Nuevo producto</a>
+    }
+</div>
+
+@* Buscador: envía ?buscar=texto *@
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input type="text" name="buscar" value="@ViewBag.Buscar" class="form-control" placeholder="Buscar por nombre o código" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Buscar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Limpiar</a>
+    </div>
+</form>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Mínimo</th>
+            @if (esAdmin)
+            {
+                <th style="width: 200px;">Acciones</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Codigo</td>
+                <td>@p.Nombre</td>
+                <td>@p.CategoriaNombre</td>
+                <td>RD$ @p.Precio.ToString("N2")</td>
+                <td>
+                    @* Rojo si el stock está en el mínimo o por debajo *@
+                    <span class="badge @(p.StockActual <= p.StockMinimo ? "bg-danger" : "bg-success")">@p.StockActual</span>
+                </td>
+                <td>@p.StockMinimo</td>
+                @if (esAdmin)
+                {
+                    <td>
+                        <a asp-action="Editar" asp-route-id="@p.IdProducto" class="btn btn-sm btn-warning">Editar</a>
+                        <form asp-action="Eliminar" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar este producto?');">
+                            <input type="hidden" name="id" value="@p.IdProducto" />
+                            <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                        </form>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">No se encontraron productos.</p>
+}

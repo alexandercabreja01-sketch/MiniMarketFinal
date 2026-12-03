@@ -1,0 +1,25 @@
+@model Categoria
+@{
+    // Este mismo formulario sirve para crear y para editar
+    ViewData["Title"] = Model.IdCategoria == 0 ? "Nueva categoría" : "Editar categoría";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="row">
+    <div class="col-md-5">
+        <form asp-action="Guardar" method="post">
+            <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+            <input type="hidden" name="IdCategoria" value="@Model.IdCategoria" />
+
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input name="Nombre" value="@Model.Nombre" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Guardar</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

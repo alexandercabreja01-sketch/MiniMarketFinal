@@ -1,0 +1,34 @@
+@model List<Venta>
+@{
+    bool esAdmin = User.IsInRole("Admin");
+    ViewData["Title"] = "Ventas";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@(esAdmin ? "Todas las ventas" : "Mis ventas de hoy")</h2>
+    <a asp-action="Nueva" class="btn btn-success">Nueva venta</a>
+</div>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr><th>Factura</th><th>Fecha</th><th>Cajero</th><th>Cliente</th><th>Total</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.NumeroFactura</td>
+                <td>@v.FechaVenta.ToString("dd/MM/yyyy hh:mm tt")</td>
+                <td>@v.Cajero</td>
+                <td>@v.NombreCliente</td>
+                <td>RD$ @v.Total.ToString("N2")</td>
+                <td><a asp-action="Detalle" asp-route-id="@v.IdVenta" class="btn btn-sm btn-info text-white">Ver detalle</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">No hay ventas para mostrar.</p>
+}

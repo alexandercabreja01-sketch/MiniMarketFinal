@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<h2>Bienvenido, @User.Identity.Name</h2>
+<p class="text-muted">¿Qué deseas hacer hoy?</p>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+            <h5>Ventas</h5>
+            <p class="text-muted">Registrar una venta o consultar las facturas.</p>
+            <a asp-controller="Ventas" asp-action="Nueva" class="btn btn-success">Nueva venta</a>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100"><div class="card-body">
+            <h5>Productos</h5>
+            <p class="text-muted">Consultar precios y stock.</p>
+            <a asp-controller="Productos" asp-action="Index" class="btn btn-primary">Ver productos</a>
+        </div></div>
+    </div>
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="col-md-4">
+            <div class="card h-100"><div class="card-body">
+                <h5>Reportes</h5>
+                <p class="text-muted">Ventas, bajo stock y más vendidos.</p>
+                <a asp-controller="Reportes" asp-action="Index" class="btn btn-outline-primary">Ver reportes</a>
+            </div></div>
+        </div>
+    }
+</div>

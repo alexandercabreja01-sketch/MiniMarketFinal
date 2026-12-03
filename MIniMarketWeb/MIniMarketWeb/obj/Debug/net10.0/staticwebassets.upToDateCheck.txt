@@ -1,0 +1,5 @@
+wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js
+wwwroot\lib\bootstrap\LICENSE
+C:\Users\alexa\Downloads\MInimarket\MIniMarketWeb\MIniMarketWeb\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
+C:\Users\alexa\Downloads\MInimarket\MIniMarketWeb\MIniMarketWeb\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.min.js

@@ -1,0 +1,50 @@
+@model List<Venta>
+@{
+    ViewData["Title"] = "Ventas por fecha";
+}
+
+<h2>REP-01: Ventas por fecha</h2>
+
+@* Filtro de fechas (no se imprime) *@
+<form method="get" class="row g-2 align-items-end mb-4 d-print-none">
+    <div class="col-auto">
+        <label class="form-label">Desde</label>
+        <input type="date" name="desde" value="@ViewBag.Desde" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <label class="form-label">Hasta</label>
+        <input type="date" name="hasta" value="@ViewBag.Hasta" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <button type="button" onclick="window.print()" class="btn btn-secondary">Imprimir / PDF</button>
+    </div>
+</form>
+
+<p>Período: <b>@ViewBag.Desde</b> al <b>@ViewBag.Hasta</b></p>
+
+<table class="table table-striped">
+    <thead>
+        <tr><th>Factura</th><th>Fecha</th><th>Cajero</th><th>Cliente</th><th class="text-end">Monto</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var v in Model)
+        {
+            <tr>
+                <td>@v.NumeroFactura</td>
+                <td>@v.FechaVenta.ToString("dd/MM/yyyy hh:mm tt")</td>
+                <td>@v.Cajero</td>
+                <td>@v.NombreCliente</td>
+                <td class="text-end">RD$ @v.Total.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <th colspan="4" class="text-end">Total de ventas (@Model.Count)</th>
+            <th class="text-end">RD$ @(((decimal)ViewBag.Total).ToString("N2"))</th>
+        </tr>
+    </tfoot>
+</table>
+
+<a asp-action="Index" class="btn btn-outline-secondary d-print-none">Volver al menú de reportes</a>
